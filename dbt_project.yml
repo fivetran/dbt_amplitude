@@ -1,6 +1,6 @@
 config-version: 2
 name: 'amplitude'
-version: '1.5.0'
+version: '1.6.0'
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 models:
   amplitude:
@@ -11,7 +11,7 @@ models:
       +schema: _source_amplitude
       +materialized: table
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
 
 vars:
   amplitude:
